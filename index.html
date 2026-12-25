@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Gunjial Furniture</title>
+<meta name="claude:search" content="Website for Gunjial Furniture, a furniture shop in Quaidabad. Visitors browse and search sofas, beds, dining and decor, open product details and prepare a custom order. Ivory, walnut and gold styling.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#faf7f0;--alt:#efe8db;--ink:#2b2420;--gold:#8a6a26;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1c1714;--alt:#29211c;--ink:#f1eadd;--gold:#d3b166;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1c1714;--alt:#29211c;--ink:#f1eadd;--gold:#d3b166;color-scheme:dark}
+*{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 Jost,system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(2.8rem,7vw,5.5rem)}h2{font-size:clamp(2rem,4vw,3rem)}h3{font-size:1.4rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:12px 5%;border-bottom:1px solid var(--alt)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.brand{font:600 1.6rem "Cormorant Garamond",serif}
+nav{display:flex;gap:22px;overflow-x:auto;white-space:nowrap}nav a{color:inherit;text-decoration:none}nav a[aria-current]{color:var(--gold)}
+section{padding:64px 5%}.alt{background:var(--alt)}
+.hero{display:flex;flex-wrap:wrap;gap:40px;align-items:center;background:#33251d;color:#f7f0e3;min-height:520px}
+.hero>div{flex:1 1 300px}
+.stage{perspective:900px;height:320px;display:grid;place-items:center}
+.room{width:min(330px,90%);height:240px;position:relative;transform-style:preserve-3d;transform:rotateY(-18deg);transition:transform .2s}
+.room i{position:absolute;display:block}
+.wall{inset:0;background:linear-gradient(#6d5445,#4a372b);border:2px solid #d3b166;border-radius:160px 160px 0 0}
+.back{left:12%;right:12%;bottom:45px;height:85px;background:#d9c7a8;border-radius:40px 40px 8px 8px;transform:translateZ(45px)}
+.seat{left:6%;right:6%;bottom:20px;height:52px;background:#e8dac0;border-radius:18px;box-shadow:0 22px 25px #0008;transform:translateZ(90px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px}
+.card{color:inherit;text-decoration:none}
+.ph{height:250px;overflow:hidden;background:var(--alt);display:grid;place-items:center;text-align:center;position:relative;transition:transform .5s}
+.ph img{width:100%;height:100%;object-fit:cover}.card:hover .ph{transform:scale(1.04)}
+.btn{display:inline-block;margin:6px 8px 0 0;padding:11px 22px;border:1px solid #d3b166;background:#d3b166;color:#2b2420;text-decoration:none;font:500 1rem Jost,sans-serif;cursor:pointer}
+.btn.o{background:none;color:inherit}
+input,textarea,select{display:block;width:100%;max-width:560px;padding:11px;margin:4px 0 14px;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--gold)}
+details{padding:12px 0;border-bottom:1px solid var(--gold)}
+footer{background:#241c18;color:#f1eadd;padding:40px 5%}
+#wa{position:fixed;right:16px;bottom:16px;padding-bottom:calc(11px + env(safe-area-inset-bottom,0px));z-index:6}
+.in{animation:rise .7s both}@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="brand">Gunjial Furniture</div><nav id="nav"></nav></header>
+<main id="app"></main>
+<footer><h3>Gunjial Furniture</h3><p>Near Total petrol station, Quaidabad, District Khushab, Punjab<br><span class="info"></span></p></footer>
+<a class="btn" id="wa" href="#contact">WhatsApp</a>
+<script>
+/* EDIT: shop details. whatsapp = digits only, e.g. 92300XXXXXXX */
+const SHOP={whatsapp:"",phone:"",hours:""};
+/* EDIT: products [category, name, photo] */
+const P=[["Sofas","Sofa Set",""],["Sofas","L-Shape Sofa",""],["Beds","Bed Set",""],["Beds","Bridal Bedroom Set",""],["Dining","Dining Table Set",""],["Tables and Chairs","Centre Table",""],["Tables and Chairs","Accent Chair",""],["Dressing Tables and Mirrors","Dressing Table",""],["Decor","Wall Decor",""]];
+const PAGES={home:"Home",products:"Products",custom:"Custom Order",about:"About",gallery:"Gallery",faq:"FAQ",contact:"Contact"};
+const CATS=[...new Set(P.map(x=>x[0]))];
+const $=s=>document.querySelector(s);
+const sec=(h,b,c="")=>`<section class="${c}"><h2>${h}</h2>${b}</section>`;
+const r=(x,y,w,h,f,c=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${c}" fill="${f}"/>`;
+const A="#6b4630",B="#3f2a1e",G="#c9a24f",C="#e8dac0",D="#b99b7c";
+const legs=(a,b,y,h=14)=>r(a,y,7,h,B,1)+r(b,y,7,h,B,1);
+const bed=c=>r(40,38,120,62,c,28)+r(28,85,144,30,C,6)+r(50,75,42,18,"#fff",8)+r(108,75,42,18,"#fff",8)+r(28,103,144,16,A)+legs(32,161,118,10);
+const ART=[
+r(35,55,130,48,D,14)+r(22,75,24,42,A,10)+r(154,75,24,42,A,10)+r(44,86,112,26,C,8)+legs(32,161,115),
+r(20,58,112,44,A,12)+r(24,88,116,26,D,8)+r(128,88,52,42,D,8)+legs(28,166,116),
+bed(A),
+bed("#7d2f3a")+r(8,92,18,28,A)+r(174,92,18,28,A)+`<circle cx="17" cy="82" r="9" fill="${G}"/><circle cx="183" cy="82" r="9" fill="${G}"/>`,
+r(58,48,22,45,D,8)+r(120,48,22,45,D,8)+r(30,82,140,10,A)+legs(48,145,92,38)+r(92,68,16,14,G),
+`<ellipse cx="100" cy="88" rx="70" ry="14" fill="${A}"/>`+legs(55,138,96,30)+r(90,60,20,26,G,9),
+r(65,35,70,70,"#4f6a5a",30)+r(58,90,84,22,"#668570",9)+legs(66,127,112,20),
+`<ellipse cx="100" cy="48" rx="30" ry="36" fill="#cfe0e2" stroke="${G}" stroke-width="5"/>`+r(45,86,110,24,A)+legs(50,143,110,22)+r(95,95,10,4,G),
+r(30,28,42,58,G,2)+r(36,34,30,46,C,1)+r(82,18,40,48,B,2)+r(88,24,28,36,D,14)+r(55,103,100,8,A)+r(125,76,18,27,G,9)];
+const ph=x=>`<div class="ph">${x[2]?`<img src="${x[2]}" alt="${x[1]}">`:`<svg viewBox="0 0 200 150" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sample illustration of ${x[1]}">${r(0,0,200,150,"#eee4d3",0)+r(0,120,200,30,"#cbb596",0)+ART[P.indexOf(x)%ART.length]}</svg><small style="position:absolute;right:8px;top:6px;color:#3f2a1e">Sample illustration</small>`}</div>`;
+const DESC=["A matching seating set for the living or drawing room.","A corner sofa that makes good use of a family lounge.","A bed with a tall padded headboard.","A coordinated bedroom set for a new home.","A dining table with chairs for family meals.","A low table to anchor your seating area.","A single statement chair for a corner or bedroom.","A dresser with mirror and storage.","Frames and accents to finish a wall."];
+const cards=l=>`<div class="grid">${l.map(x=>`<a class="card" href="#item-${P.indexOf(x)}">${ph(x)}<h3>${x[1]}</h3><span>Price on inquiry</span></a>`).join("")||"<p>No matching furniture. Try another word or category.</p>"}</div>`;
+const wa=(t,l="Ask on WhatsApp")=>SHOP.whatsapp?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(t)}">${l}</a>`:`<p><small>WhatsApp number to be added.</small></p>`;
+const info=()=>`Phone: ${SHOP.phone||"to be added"}. Hours: ${SHOP.hours||"to be added"}.`;
+const contact=()=>`<p>Near Total petrol station, Quaidabad, District Khushab<br>Plus Code 8VQH+P56<br>${info()}</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=8VQH%2BP56+Quaidabad">Open map</a>${SHOP.phone?`<a class="btn o" href="tel:${SHOP.phone}">Call the shop</a>`:""}${wa("Hello, I want to know about your furniture.")}`;
+const about="<p>Gunjial Furniture is a furniture shop in Quaidabad. Tell us about your room, the size you need and the style you like, and we will discuss what can be made.</p>";
+const high=`<div class="grid">${[["Made to order","Ask for your own size, fabric and finish."],["Design guidance","Talk through what suits your room."],["Local craftsmanship","Furniture from a shop close to home."]].map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("")}</div>`;
+const form=()=>`<form><label>Your name<input name="Name" required></label><label>Phone<input name="Phone" required></label><label>Furniture<select name="Item">${CATS.map(c=>`<option>${c}</option>`).join("")}</select></label><label>Size, colour and details<textarea name="Details" rows="4" required></textarea></label><button class="btn">Prepare my order</button></form><div id="out" aria-live="polite"></div>`;
+const V={
+home:()=>`<section class="hero"><div><h1>Furniture for the way you live</h1><p>Sofas, beds and dining pieces in Quaidabad.</p><a class="btn" href="#products">Explore Furniture</a><a class="btn o" href="#custom">Custom Order</a></div><div class="stage" aria-hidden="true"><div class="room"><i class="wall"></i><i class="back"></i><i class="seat"></i></div></div></section>`+sec("What we offer",high)+sec("New arrivals",cards([P[0],P[2],P[4],P[7]]),"alt")+sec("Shop by room",CATS.map(c=>`<a class="btn o" href="#products" data-c="${c}">${c}</a>`).join(""))+sec("Signature piece",`<div class="grid">${ph(P[3])}<div><h3>Bridal Bedroom Set</h3><p>Discuss bed, side tables and dressing table as one matching set.</p><a class="btn" href="#item-3">View details</a></div></div>`,"alt")+sec("Our approach",about)+sec("Customer reviews","<p>Real customer reviews will appear here.</p>","alt")+sec("Visit the showroom",contact()),
+products:()=>sec("Products",`<input id="s" type="search" placeholder="Search furniture" aria-label="Search furniture">${["All",...CATS].map(c=>`<button class="btn o" data-c="${c}">${c}</button>`).join("")}<p></p><div id="list"></div>`),
+custom:()=>sec("Custom order",form()),
+about:()=>sec("About us",about)+sec("What we offer",high,"alt"),
+gallery:()=>sec("Gallery",`<div class="grid">${P.map(ph).join("")}</div>`),
+faq:()=>sec("Questions",[["Where is the shop?","Near Total petrol station, Quaidabad."],["Can I order a custom size?","Send your size and details. We will confirm if it can be made."],["What are the prices?","Please ask for a price on the item you like."],["Do you deliver?","Please ask the shop. Delivery terms are to be confirmed."]].map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join("")),
+contact:()=>sec("Contact us",contact())};
+let cat="All";
+const draw=()=>{const t=$("#s").value.toLowerCase();$("#list").innerHTML=cards(P.filter(x=>(cat=="All"||x[0]==cat)&&x[1].toLowerCase().includes(t)))};
+function show(){const h=location.hash.slice(1),x=h.startsWith("item-")&&P[h.slice(5)],k=V[h]?h:x?"products":"home";
+$("#app").innerHTML=x?sec(x[1],`<div class="grid">${ph(x)}<div><p>Category: ${x[0]}</p><p>${DESC[h.slice(5)]||""}</p><p>Price, material and size on inquiry.</p>${wa("Hello, I am interested in: "+x[1])}<a class="btn o" href="#custom">Custom Order</a></div></div>`):V[k]();
+$("#nav").innerHTML=Object.entries(PAGES).map(([i,n])=>`<a href="#${i}"${i==k?' aria-current="page"':""}>${n}</a>`).join("");
+if($("#list"))draw();document.querySelectorAll("section").forEach(e=>e.classList.add("in"));scrollTo(0,0)}
+addEventListener("input",e=>{if(e.target.id=="s")draw()});
+addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;if($("#list"))draw()}});
+addEventListener("pointermove",e=>{const r=$(".room");if(r)r.style.transform=`rotateY(${(e.clientX/innerWidth-.5)*46}deg) rotateX(${(.5-e.clientY/innerHeight)*14}deg)`});
+addEventListener("submit",e=>{e.preventDefault();const t="Custom order\n"+[...new FormData(e.target)].map(x=>x.join(": ")).join("\n");$("#out").innerHTML=`<p>Your order is <b>not sent yet</b>.${SHOP.whatsapp?"":" Copy the text below."}</p><textarea rows="6" readonly></textarea>${wa(t,"Send on WhatsApp")}`;$("#out textarea").value=t});
+document.querySelector(".info").textContent=info();
+addEventListener("hashchange",show);show();
+</script><button class="btn" id="aib" style="position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:7">Assistant</button>
+<div id="aip" hidden style="position:fixed;left:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100% - 32px));background:var(--bg);border:1px solid var(--gold);padding:14px;z-index:8;box-shadow:0 12px 40px #0006">
+<b>Shop assistant</b> <select id="ail" aria-label="Voice language" style="margin:6px 0"><option value="ur-PK">اردو</option><option value="en-US">English</option></select>
+<div id="log" aria-live="polite" style="height:220px;overflow:auto;white-space:pre-wrap"></div>
+<input id="aiq" dir="auto" aria-label="Your question" placeholder="Ask a question / سوال پوچھیں">
+<button class="btn" id="ais">Send</button><button class="btn o" id="aim">🎤 Speak</button></div>
+<script>
+(()=>{const g=id=>document.getElementById(id),hist=[];let busy=false,ai=null;
+const ready=window.claude&&claude.use?claude.use("sample").then(x=>ai=x).catch(()=>{}):Promise.resolve();
+const add=t=>{const p=document.createElement("p");p.dir="auto";p.textContent=t;g("log").appendChild(p);g("log").scrollTop=1e6;return p};
+const facts=()=>"You are the assistant for Gunjial Furniture, near Total petrol station, Quaidabad, Khushab. "+info()+" Product types: "+P.map(x=>x[1]).join(", ")+". Prices, materials, delivery, warranty and availability are not confirmed: never invent them, tell the customer to ask the shop. Product pictures are sample illustrations. You cannot place orders or send messages; point to the Custom Order page. Answer briefly in plain text. Reply in English only to an English question. Otherwise the customer is speaking Urdu (Pakistan), even if speech recognition wrote it in Devanagari: never treat it as Hindi. Then return exactly three parts separated by ###: (1) the answer in Urdu, Urdu script, Pakistani vocabulary; (2) the same Urdu words written in Devanagari, used only by the voice engine; (3) the customer's question in Urdu script.";
+const basic=q=>{const t=q.toLowerCase(),ur=/[\u0600-\u06FF\u0900-\u097F]/.test(q)||g("ail").value=="ur-PK",has=r=>r.test(t);
+const pick=(u,h,e)=>ur?[u,h]:[e,""];
+if(has(/price|rate|cost|qeemat|kitn|قیمت|ریٹ|کتنے|कीमत|रेट|कितने/))return pick("قیمت ڈیزائن، سائز اور لکڑی پر منحصر ہے۔ تازہ قیمت کے لیے دکان سے رابطہ کریں۔","क़ीमत डिज़ाइन, साइज़ और लकड़ी पर निर्भर है। ताज़ा क़ीमत के लिए दुकान से राब्ता करें।","Price depends on design, size and material. Please ask the shop.");
+if(has(/where|address|location|kahan|پتہ|کہاں|ایڈریس|कहाँ|कहां|पता/))return pick("دکان قائد آباد، ضلع خوشاب میں ٹوٹل پیٹرول پمپ کے قریب ہے۔","दुकान क़ाइदाबाद, ज़िला ख़ुशाब में टोटल पेट्रोल पंप के क़रीब है।","The shop is near Total petrol station, Quaidabad, District Khushab.");
+if(has(/hour|open|time|phone|number|whatsapp|contact|وقت|اوقات|کھل|نمبر|رابطہ|समय|खुल|नंबर/))return pick("فون اور اوقات کی تفصیل رابطہ والے صفحے پر دیکھیں۔","फ़ोन और औक़ात की तफ़सील राब्ता वाले सफ़े पर देखें।",info());
+if(has(/sofa|صوف|सोफ/))return pick("ہمارے پاس صوفہ سیٹ اور ایل شیپ صوفہ کے ڈیزائن ہیں۔ دستیابی دکان سے پوچھیں۔","हमारे पास सोफ़ा सेट और एल शेप सोफ़ा के डिज़ाइन हैं। दस्तयाबी दुकान से पूछें।","We list sofa sets and L-shape sofas. Please confirm availability with the shop.");
+if(has(/bed|بیڈ|پلنگ|बेड|पलंग/))return pick("بیڈ سیٹ اور برائیڈل بیڈروم سیٹ کے بارے میں دکان سے پوچھ سکتے ہیں۔","बेड सेट और ब्राइडल बेडरूम सेट के बारे में दुकान से पूछ सकते हैं।","We list bed sets and bridal bedroom sets. Please confirm availability.");
+if(has(/dining|table|chair|ڈائننگ|میز|کرسی|डाइनिंग|मेज़|कुर्सी/))return pick("ڈائننگ ٹیبل، سینٹر ٹیبل اور کرسی کی اقسام ویب سائٹ پر درج ہیں۔","डाइनिंग टेबल, सेंटर टेबल और कुर्सी की क़िस्में वेबसाइट पर दर्ज हैं।","Dining tables, centre tables and chairs are listed on the website.");
+if(has(/order|custom|آرڈر|बनवा|بنوا|ऑर्डर|आर्डर/))return pick("اپنی پسند کا فرنیچر بنوانے کے لیے کسٹم آرڈر والا صفحہ کھولیں۔","अपनी पसंद का फ़र्नीचर बनवाने के लिए कस्टम ऑर्डर वाला सफ़ा खोलें।","Use the Custom Order page to describe what you want.");
+return pick("اس سوال کے لیے براہ کرم دکان سے رابطہ کریں۔ آپ قیمت، پتہ، صوفہ، بیڈ یا آرڈر کے بارے میں پوچھ سکتے ہیں۔","इस सवाल के लिए दुकान से राब्ता करें। आप क़ीमत, पता, सोफ़ा, बेड या ऑर्डर के बारे में पूछ सकते हैं।","Please contact the shop. You can ask about price, address, sofas, beds or orders.")};
+const SS=window.speechSynthesis;if(SS)SS.getVoices();
+const voiceFor=l=>SS.getVoices().find(v=>v.lang.toLowerCase().startsWith(l));
+let keep=[];function say(t,hindiScript){if(!SS)return add("یہ براؤزر آواز میں جواب نہیں سنا سکتا۔");SS.cancel();
+let l=/[\u0600-\u06FF]/.test(t)?"ur":"en",v=voiceFor(l);
+if(l=="ur"&&!v){v=voiceFor("hi");if(!v||!hindiScript)return add("آپ کے ڈیوائس میں اردو بولنے والی آواز موجود نہیں۔ Chrome استعمال کریں یا ڈیوائس میں اردو آواز انسٹال کریں۔");t=hindiScript}
+keep=(t.match(/[^.!?۔؟।\n]+[.!?۔؟।]*/g)||[t]).map(x=>{const u=new SpeechSynthesisUtterance(x);u.lang=v?v.lang:"en-US";if(v)u.voice=v;u.onerror=e=>{if(!["canceled","interrupted"].includes(e.error))add("آواز نہیں چلی ("+e.error+")۔ Listen دبائیں۔")};return u});
+setTimeout(()=>{SS.resume();keep.forEach(u=>SS.speak(u))},150)}
+const listen=(el,t,h)=>{const k=document.createElement("button");k.className="btn o";k.textContent="🔊 Listen";k.onclick=()=>say(t,h);el.after(k);g("log").scrollTop=1e6};
+async function ask(q,voice){if(!q.trim()||busy)return;busy=true;add("You: "+q);g("aiq").value="";const mine=g("log").lastChild,out=add("…");await ready;let a,h="";
+try{if(!ai)throw 0;const r=await ai([{role:"user",content:facts()},{role:"assistant",content:"OK"},...hist.slice(-8),{role:"user",content:q}],{cache:false});const parts=r.text.split("###").map(x=>x.trim());a=parts[0];h=parts[1]||"";if(parts[2]){q=parts[2];mine.textContent="آپ: "+q}hist.push({role:"user",content:q},{role:"assistant",content:a})}
+catch(e){const z=basic(q);a=z[0];h=z[1]}
+out.textContent=a;busy=false;listen(out,a,h);if(voice)say(a,h)}
+g("aib").onclick=()=>g("aip").hidden=!g("aip").hidden;
+g("ais").onclick=()=>ask(g("aiq").value,true);
+g("aiq").onkeydown=e=>{if(e.key=="Enter")ask(g("aiq").value,true)};
+let d=null,on=false,text="",timer;const mic=g("aim"),idle=()=>{on=false;mic.textContent="🎤 Speak"};
+const send=()=>{clearTimeout(timer);const q=text.trim();text="";if(q)ask(q,true)};
+if(window.claude&&claude.use)claude.use("dictation").then(x=>{if(!x)return;d=x;
+d.onPartial(e=>{clearTimeout(timer);g("aiq").value=(text+" "+e.text).trim()});
+d.onFinal(e=>{text+=" "+e.text;g("aiq").value=text.trim();clearTimeout(timer);timer=setTimeout(()=>d.stop(),1800)});
+d.onState(e=>{if(e.state=="idle"){idle();send()}})}).catch(()=>{});
+const no=()=>{idle();add("Voice is not available in this view. Open the link in Chrome on a computer, or type your question. / آواز یہاں دستیاب نہیں، سوال لکھ دیں۔")};
+mic.onclick=()=>{if(window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(""))}
+if(d){if(on){d.stop();return}text="";on=true;mic.textContent="⏹ Stop";d.start().catch(no);return}
+const S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S)return no();
+try{const r=new S();r.lang=g("ail").value;r.onresult=e=>ask(e.results[0][0].transcript,true);r.onerror=no;r.onend=idle;r.start();mic.textContent="Listening…"}catch(e){no()}}})();
+</script>
+</body></html>
